@@ -1,8 +1,12 @@
-# NexusBase Documentation
+# NexusBase engineering notes
 
-This repository structure organizes documentation according to the exact engineering purpose.
+[Project and setup](../README.md) · [Validation guide](../validation/README.md) · [Engineering validation log](engineering/validation/NexusBase_Engineering_Validation_Log_v1.0.md)
 
-## Directory Structure
+Start with the [API handler](../backend/src/index.ts) to trace a live request. For experiments, compare the [benchmark inputs](../validation/04_benchmark/inputs/benchmark.json) with the [v0.2 report](../validation/04_benchmark/reports/benchmark_v0.2_report.md).
+
+## Documentation plan
+
+The following directory layout describes how to organize future material. Some sections have no committed documents yet.
 
 ### `product/`
 What NexusBase is and what the product requires.

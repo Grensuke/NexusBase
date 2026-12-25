@@ -2,6 +2,12 @@
 
 This directory contains the engineering scripts, datasets, and reports used to validate the NexusBase capability extraction and discovery system.
 
+## Read the benchmark
+
+[Scenario inputs](04_benchmark/inputs/benchmark.json) · [Runner](04_benchmark/scripts/run_benchmark.py) · [Scoring](04_benchmark/scripts/score.py) · [Report](04_benchmark/reports/benchmark_v0.2_report.md)
+
+The report separates unavailable sources from evaluated cases. Count candidates, requirements and paths separately when comparing runs. Record the catalog snapshot, model and scenario version alongside new results.
+
 ## Directory Structure
 
 The validation directory is organized chronologically by the pipeline stages of data processing:

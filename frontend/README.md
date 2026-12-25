@@ -1,32 +1,24 @@
-# React + TypeScript + Vite
+# NexusBase web client
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The React, TypeScript and Vite interface sends a problem to the [discovery API](../backend/src/index.ts) and displays requirements, ranked candidates and solution paths.
 
-Currently, two official plugins are available:
+## Start the client
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Start the [API and local model](../README.md#run-locally) first. In a separate terminal at the repository root, run the following.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+cd frontend
+npm ci
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+The [API client](src/api/client.ts) reads `VITE_API_BASE_URL` and defaults to `http://localhost:3000`. Set the origin only in `frontend/.env.local`. The client adds `/api/discover`. Restart Vite after changing this setting.
+
+## Check a discovery request
+
+1. Ask for a tool to convert PDFs to Markdown offline.
+2. Inspect the interpreted requirements. Verify that offline operation appears as a constraint.
+3. Compare each suggested path with the supporting capabilities. Look for requirements that remain uncovered.
+4. If discovery fails, check `/api/health` on the backend and confirm Ollama has the configured model.
+
+Run `npm run lint` for Oxlint and `npm run build` for TypeScript checks and a production build. Use `npm run preview` to inspect the build locally.
